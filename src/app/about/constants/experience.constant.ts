@@ -135,12 +135,13 @@ export const EXPERIENCE: IEras[] = [
         experience: [
             {
                 entity: "freelance",
-                workPerformed: "softDev",
+                workPerformed: "desarrolladorFrontFreelance",
                 dateRange: "2024-2026",
                 place: "Medellin",
                 knowledgeAcquired: [
-                    "construccionWeb",
-                    "cmsWordpress",
+                    "mcpTienda",
+                    "sitioSsrHeadless",
+                    "desarrolloIA",
                     "desarrolloAng",
                     "dMobileIonic",
                     "dMobileFlutter",

@@ -13,7 +13,7 @@
             <ul class="pista" appMarquee [marqueeInversa]="inversa">
                 @for (copia of [0, 1]; track copia) {
                 @for (tech of fila; track tech.name) {
-                <li class="chip" [style.--brand]="tech.color">
+                <li class="chip" [class.chip-copia]="copia === 1" [style.--brand]="tech.color">
                     <img [src]="tech.srcImg" alt="" loading="lazy">
                     <span>{{ tech.name }}</span>
                 </li>
@@ -26,7 +26,7 @@
 
     <div class="container">
         <div class="row gy-4 tech-categorias" appStagger>
-            <div class="col-6 col-lg-3" *ngFor="let group of groups">
+            <div class="col-6 col-lg" *ngFor="let group of groups">
                 <h3 class="ab-mono categoria">{{ group.label | translate }}</h3>
                 <ul class="tech-lista">
                     <li *ngFor="let tech of group.technologies">{{ tech.name }}</li>

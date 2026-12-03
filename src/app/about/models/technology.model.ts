@@ -1,4 +1,4 @@
-export type TechnologyCategory = 'frontend' | 'mobile' | 'backend' | 'tools';
+export type TechnologyCategory = 'frontend' | 'mobile' | 'backend' | 'tools' | 'ai';
 
 export interface ITechnology {
     name: string;
