@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://trucospadesarrollo.com/sitemap.xml
+Sitemap: https://www.trucospadesarrollo.com/sitemap.xml
