@@ -1,0 +1,1784 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:responsive='true' expr:dir='data:blog.languageDirection' lang='es' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<b:if cond='data:blog.pageType == &quot;index&quot;'>
+  <title><data:blog.pageTitle/></title>
+<b:else/>
+  <title><data:blog.pageName/> | <data:blog.title/></title>
+</b:if>
+
+<link href='https://fonts.googleapis.com' rel='preconnect'/>
+<link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+<link href='https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Open+Sans+Condensed:ital,wght@0,300;0,700;1,300&amp;family=Alex+Brush&amp;family=Six+Caps&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap' rel='stylesheet'/>
+<!-- Las entradas antiguas usan clases de Bootstrap 4 y de max.css -->
+<link crossorigin='anonymous' href='https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css' integrity='sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO' rel='stylesheet'/>
+<link href='https://plantillas_dev.gitlab.io/styles/css/max.css' rel='stylesheet'/>
+
+<b:skin><![CDATA[/* =====================================================================
+   Trucos Pa' Desarrollo — plantilla para Blogger
+   Sistema visual del blog Angular trucospadesarrollo.com:
+   fondo oscuro, acento ámbar, Manrope + Six Caps + Open Sans Condensed.
+   ===================================================================== */
+
+:root {
+    --tpd-fuente-texto: 'Manrope', system-ui, sans-serif;
+    --tpd-fuente-titulo: 'Six Caps', 'Manrope', sans-serif;
+    --tpd-fuente-condensada: 'Open Sans Condensed', 'Manrope', sans-serif;
+    --tpd-fuente-firma: 'Alex Brush', cursive;
+    --tpd-fuente-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --tpd-fondo: #111113;
+    --tpd-superficie: #18181b;
+    --tpd-superficie-2: #1f1f23;
+    --tpd-codigo: #0b0b0d;
+    --tpd-borde: rgba(255, 255, 255, .08);
+    --tpd-borde-fuerte: rgba(255, 255, 255, .16);
+    --tpd-texto: #f4f4f5;
+    --tpd-texto-lectura: #d4d4d8;
+    --tpd-texto-suave: #a1a1aa;
+    --tpd-texto-tenue: #8a8a93;
+    --tpd-acento: #f2c14e;
+    --tpd-acento-velo: rgba(242, 193, 78, .5);
+    --tpd-sobre-acento: #111113;
+    --tpd-tinta: #3b2a1a;
+
+    --tpd-radio: 20px;
+    --tpd-radio-sm: 12px;
+    --tpd-ancho: 1200px;
+    --tpd-hueco: 24px;
+    --tpd-curva: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ---------- Base ---------- */
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--tpd-fondo);
+    color: var(--tpd-texto);
+    font: 400 17px/1.6 var(--tpd-fuente-texto);
+    overflow-x: clip;
+}
+::selection { background: var(--tpd-acento); color: var(--tpd-sobre-acento); }
+a { color: var(--tpd-acento); text-decoration: none; transition: color .2s ease, border-color .2s ease, background .2s ease; }
+a:hover { color: var(--tpd-texto); text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--tpd-acento); outline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4 { color: var(--tpd-texto); font-family: var(--tpd-fuente-texto); letter-spacing: -.02em; }
+
+.tpd-contenedor { width: min(var(--tpd-ancho), 100% - 48px); margin-inline: auto; }
+.tpd-oculto {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.tpd-saltar {
+    position: absolute; top: -100px; left: 16px; z-index: 100;
+    padding: 10px 18px; border-radius: 999px;
+    background: var(--tpd-acento); color: var(--tpd-sobre-acento); font-weight: 700;
+}
+.tpd-saltar:focus { top: 12px; color: var(--tpd-sobre-acento); }
+
+/* Etiqueta pequeña en mono (títulos de widgets, fechas) */
+.tpd-etiqueta {
+    margin: 0 0 16px;
+    padding: 0;
+    font: 400 13px/1 var(--tpd-fuente-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--tpd-acento);
+}
+
+/* Píldora (categorías, etiquetas) */
+.tpd-pildora {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 1px solid var(--tpd-borde-fuerte);
+    border-radius: 999px;
+    color: var(--tpd-texto);
+    font: 600 14px/1.2 var(--tpd-fuente-texto);
+}
+.tpd-pildora:hover, .tpd-pildora.is-actual { border-color: var(--tpd-acento); color: var(--tpd-acento); }
+.tpd-contador { font: 400 12px/1 var(--tpd-fuente-mono); color: var(--tpd-texto-tenue); }
+
+/* ---------- Cabecera fija ---------- */
+.tpd-cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(17, 17, 19, .82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--tpd-borde);
+}
+.tpd-cabecera-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 14px 0; }
+.tpd-cabecera .widget { margin: 0; }
+.tpd-logo { font: 400 44px/1 var(--tpd-fuente-titulo); letter-spacing: .02em; color: var(--tpd-texto); }
+.tpd-logo:hover { color: var(--tpd-acento); }
+.tpd-buscar { margin: 0; }
+.tpd-buscar input {
+    width: 260px;
+    padding: 9px 18px;
+    border: 1px solid var(--tpd-borde-fuerte);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--tpd-texto);
+    font: 500 15px/1.2 var(--tpd-fuente-texto);
+}
+.tpd-buscar input::placeholder { color: var(--tpd-texto-suave); }
+.tpd-buscar input:focus { border-color: var(--tpd-acento); outline: none; }
+
+/* ---------- Cabeceras de sección del home (Six Caps gigante + pista) ---------- */
+.tpd-seccion-titulo {
+    margin: 0;
+    font: 400 clamp(88px, 12vw, 180px)/.9 var(--tpd-fuente-titulo);
+    letter-spacing: 0;
+    color: var(--tpd-texto);
+    text-transform: lowercase;
+}
+.tpd-seccion-titulo::first-letter { text-transform: uppercase; }
+.tpd-seccion-pista { max-width: 34ch; margin: 16px 0 0; font: 400 20px/1.4 var(--tpd-fuente-condensada); color: var(--tpd-texto-suave); }
+.tpd-cabecera-posts { margin: clamp(40px, 7vw, 96px) 0 clamp(28px, 4vw, 48px); }
+
+/* ---------- Distribución: listados a todo el ancho, entrada con lateral ---------- */
+.tpd-principal { padding-top: 40px; }
+.tpd-columnas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.tpd-columnas:has(.tpd-entrada) { grid-template-columns: minmax(0, 1fr) 320px; }
+.tpd-entradas > .widget, .tpd-lateral > .widget { margin: 0; }
+
+/* Lateral en listados: columnas tipo mampostería bajo la rejilla */
+.tpd-lateral .section { margin: 0; }
+.tpd-columnas:not(:has(.tpd-entrada)) .tpd-lateral .section { columns: 3 260px; column-gap: var(--tpd-hueco); }
+.tpd-lateral .widget {
+    display: inline-block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 var(--tpd-hueco);
+    padding: 24px;
+    border: 1px solid var(--tpd-borde);
+    border-radius: var(--tpd-radio);
+    background: var(--tpd-superficie);
+    color: var(--tpd-texto-suave);
+    break-inside: avoid;
+}
+/* Gadgets agregados desde Diseño: Blogger les pone su marcado estándar (h2 sin clase o h2.title y div.widget-content).
+   Se igualan a los de la plantilla para que cualquier gadget nuevo se vea igual. */
+.tpd-lateral .widget > h2 {
+    margin: 0 0 16px;
+    padding: 0;
+    font: 400 13px/1 var(--tpd-fuente-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--tpd-acento);
+}
+.tpd-lateral .widget .widget-content { margin: 0; padding: 0; font: 400 16px/1.6 var(--tpd-fuente-texto); }
+.tpd-lateral .widget .widget-content ul { margin: 0; padding-left: 1.2em; }
+.tpd-lateral .widget .widget-content img { display: block; width: 100%; height: auto; }
+.tpd-lateral .widget .caption { margin: 10px 0 0; font-size: 14px; color: var(--tpd-texto-suave); }
+.tpd-lateral .widget .clear { display: none; }
+/* Gadget Traductor de Google */
+.tpd-lateral .Translate select.goog-te-combo {
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--tpd-borde-fuerte);
+    border-radius: 999px;
+    background: var(--tpd-superficie-2);
+    color: var(--tpd-texto);
+    font: 500 15px/1.2 var(--tpd-fuente-texto);
+    cursor: pointer;
+}
+.tpd-lateral .Translate select.goog-te-combo:focus-visible { outline: 2px solid var(--tpd-acento); outline-offset: 2px; }
+.tpd-lateral .Translate .goog-te-gadget { color: var(--tpd-texto-tenue) !important; font: 400 12px/1.4 var(--tpd-fuente-texto) !important; }
+.tpd-lateral .Translate .goog-te-gadget a, .tpd-lateral .Translate .goog-logo-link { color: var(--tpd-texto-tenue) !important; }
+.tpd-lateral .widget a { color: var(--tpd-texto); }
+.tpd-lateral .widget a:hover { color: var(--tpd-acento); }
+.tpd-lateral .widget img { display: block; border-radius: var(--tpd-radio-sm); }
+.tpd-lateral .widget .tpd-imagen-sola { margin: -24px; border-radius: 0; }
+.tpd-leyenda { display: block; margin-top: 8px; font-size: 14px; }
+.tpd-lateral .widget .tpd-pildoras { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tpd-lateral .widget .tpd-pildoras li { margin: 0; padding: 0; }
+.tpd-lateral .widget .tpd-pildora:hover { color: var(--tpd-acento); }
+
+/* ---------- Widget "Menú": botón y panel lateral con todos los temas ---------- */
+.tpd-lateral #HTML2 .tpd-html > span[onclick] {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border: 1px solid var(--tpd-borde-fuerte);
+    border-radius: 999px;
+    color: var(--tpd-texto);
+    font-size: 22px !important; /* el widget trae font-size en línea */
+    line-height: 1;
+}
+.tpd-lateral #HTML2 .tpd-html > span[onclick]::after { content: "Ver todos los temas"; font: 600 14px/1 var(--tpd-fuente-texto); }
+.tpd-lateral #HTML2 .tpd-html > span[onclick]:hover { border-color: var(--tpd-acento); color: var(--tpd-acento); }
+#mySidenav.sidenav {
+    z-index: 1000;
+    padding-top: 72px;
+    background: rgba(17, 17, 19, .97);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+#mySidenav .columnas { gap: 32px; padding: 0 clamp(24px, 5vw, 64px) 48px; }
+#mySidenav .colum1 h2 { margin: 32px 0 12px; font: 400 13px/1 var(--tpd-fuente-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tpd-acento); }
+#mySidenav .colum1 a { display: block; padding: 6px 0; border-bottom: 1px solid var(--tpd-borde); font: 500 16px/1.4 var(--tpd-fuente-texto); color: var(--tpd-texto-suave); }
+#mySidenav .colum1 a:hover { transform: none; color: var(--tpd-acento); }
+#mySidenav .closebtn { top: 16px; right: 32px; font-size: 40px; color: var(--tpd-texto); border: 0; }
+#mySidenav .closebtn:hover { color: var(--tpd-acento); }
+@media (max-width: 767.98px) { #mySidenav .columnas { flex-direction: column; } }
+
+/* ---------- Rejilla de publicaciones (como .gal-rejilla) ---------- */
+.tpd-rejilla {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--tpd-hueco);
+    margin: 0 0 clamp(28px, 4vw, 48px);
+    padding: 0;
+    list-style: none;
+}
+.tpd-rejilla:has(.tpd-entrada) { display: block; margin: 0; }
+.tpd-rejilla > li { display: flex; margin: 0; padding: 0; }
+/* En la entrada el li lleva artículo + comentarios: uno debajo del otro */
+.tpd-rejilla:has(.tpd-entrada) > li { display: block; }
+/* La primera ocupa dos columnas: con 5, 8 u 11 por página las filas quedan completas */
+.tpd-rejilla > li:first-child:has(.tpd-tarjeta) { grid-column: span 2; }
+
+/* ---------- Tarjeta (como .gal-tarjeta) ---------- */
+.tpd-tarjeta {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--tpd-borde);
+    border-radius: var(--tpd-radio);
+    background:
+        radial-gradient(420px circle at var(--mx, -500px) var(--my, -500px), rgba(242, 193, 78, .10), transparent 60%),
+        var(--tpd-superficie);
+    transition: border-color .25s ease, transform .25s ease;
+}
+.tpd-tarjeta:hover { border-color: var(--tpd-acento-velo); transform: translateY(-4px); }
+.tpd-tarjeta:focus-within { border-color: var(--tpd-acento); }
+
+.tpd-marco { display: block; flex: none; overflow: hidden; aspect-ratio: 16 / 9; background: var(--tpd-superficie-2); }
+.tpd-marco img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--tpd-curva); }
+.tpd-tarjeta:hover .tpd-marco img { transform: scale(1.06); }
+
+.tpd-cuerpo { display: flex; flex: 1; flex-direction: column; padding: 20px 24px 24px; }
+.tpd-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin: 0 0 12px;
+    font: 400 13px/1.4 var(--tpd-fuente-mono);
+    color: var(--tpd-texto-tenue);
+}
+.tpd-meta .tpd-pildora { position: relative; z-index: 2; font-size: 13px; padding: 3px 10px; }
+.tpd-sep { color: var(--tpd-borde-fuerte); }
+.tpd-titulo { margin: 0 0 8px; font: 700 22px/1.2 var(--tpd-fuente-texto); letter-spacing: -.02em; }
+.tpd-enlace { color: var(--tpd-texto); }
+/* El enlace del título cubre toda la tarjeta; las píldoras quedan por encima */
+.tpd-enlace::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tpd-tarjeta:hover .tpd-enlace { color: var(--tpd-acento); }
+.tpd-enlace:focus-visible { outline: none; }
+.tpd-tarjeta:has(.tpd-enlace:focus-visible) { outline: 2px solid var(--tpd-acento); outline-offset: 3px; }
+.tpd-resumen {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 20px;
+    font: 400 18px/1.45 var(--tpd-fuente-condensada);
+    color: var(--tpd-texto-suave);
+}
+.tpd-leer { margin-top: auto; align-self: flex-end; font: 700 17px/1 var(--tpd-fuente-texto); color: var(--tpd-acento); }
+
+/* Destacada: imagen y texto lado a lado en escritorio */
+@media (min-width: 992px) {
+    .tpd-rejilla > li:first-child .tpd-tarjeta { flex-direction: row; }
+    .tpd-rejilla > li:first-child .tpd-marco { flex: 0 0 55%; aspect-ratio: auto; min-height: 320px; }
+    .tpd-rejilla > li:first-child .tpd-cuerpo { justify-content: center; padding: 32px; }
+    .tpd-rejilla > li:first-child .tpd-leer { margin-top: 0; }
+    .tpd-rejilla > li:first-child .tpd-titulo { font-size: 32px; }
+    .tpd-rejilla > li:first-child .tpd-resumen { -webkit-line-clamp: 5; }
+}
+
+/* ---------- Entrada abierta ---------- */
+.tpd-entrada {
+    min-width: 0;
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--tpd-borde);
+    border-radius: var(--tpd-radio);
+    background: var(--tpd-superficie);
+}
+.tpd-entrada .tpd-meta { margin-bottom: 28px; }
+.tpd-titulo-entrada { margin: 0 0 14px; font: 800 clamp(34px, 5vw, 56px)/1.08 var(--tpd-fuente-texto); letter-spacing: -.035em; }
+.tpd-texto { font-size: 18px; line-height: 1.75; color: var(--tpd-texto-lectura); overflow-wrap: anywhere; }
+.tpd-texto h2, .tpd-texto h3, .tpd-texto h4 { margin: 1.6em 0 .6em; line-height: 1.2; }
+.tpd-texto h2 { font-size: 30px; }
+.tpd-texto h3 { font-size: 24px; }
+.tpd-texto p { margin: 0 0 1.2em; }
+.tpd-texto a { color: var(--tpd-acento); border-bottom: 1px solid rgba(242, 193, 78, .4); }
+.tpd-texto a:hover { color: var(--tpd-texto); border-color: var(--tpd-texto); }
+.tpd-texto a:has(img) { border: 0; }
+.tpd-texto img { border-radius: var(--tpd-radio-sm); }
+/* Contenido antiguo con anchos fijos (imágenes, iframes, tablas, divs con style="width"): nunca más ancho que el artículo */
+.tpd-texto * { max-width: 100%; }
+.tpd-texto iframe, .tpd-texto video, .tpd-texto embed, .tpd-texto object { max-width: 100%; }
+.tpd-texto table { display: block; overflow-x: auto; }
+.tpd-texto img[style*="background"] { background: none !important; border: 0 !important; padding: 0 !important; }
+.tpd-texto ul, .tpd-texto ol { margin: 0 0 1.2em; padding-left: 1.4em; }
+.tpd-texto li { padding: 4px 0; }
+.tpd-texto li::marker { color: var(--tpd-acento); }
+.tpd-texto blockquote {
+    margin: 1.5em 0;
+    padding: 4px 0 4px 24px;
+    border-left: 3px solid var(--tpd-acento);
+    font: italic 500 20px/1.6 var(--tpd-fuente-texto);
+    color: var(--tpd-texto);
+}
+.tpd-texto pre, .tpd-texto xmp {
+    margin: 1.5em 0;
+    padding: 20px 24px;
+    overflow-x: auto;
+    border: 1px solid var(--tpd-borde);
+    border-radius: 14px;
+    background: var(--tpd-codigo);
+    color: #e4e4e7;
+    font: 400 15px/1.6 var(--tpd-fuente-mono);
+    white-space: pre;
+}
+.tpd-texto :not(pre) > code { padding: 2px 6px; border-radius: 6px; background: var(--tpd-superficie-2); color: var(--tpd-acento); font: .9em var(--tpd-fuente-mono); }
+.tpd-texto table { width: 100%; margin: 1.5em 0; border-collapse: collapse; }
+.tpd-texto th, .tpd-texto td { padding: 10px 12px; border: 1px solid var(--tpd-borde-fuerte); }
+
+.tpd-compartir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--tpd-borde); }
+.tpd-compartir .tpd-etiqueta { margin: 0 8px 0 0; }
+.tpd-compartir .tpd-pildora { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.tpd-compartir button.tpd-pildora { margin: 0; background: transparent; font: 600 14px/1.2 var(--tpd-fuente-texto); }
+.tpd-compartir svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+.tpd-compartir .tpd-red-x:hover { border-color: #fff; color: #fff; }
+.tpd-compartir .tpd-red-facebook:hover { border-color: #1877f2; color: #6ea8ff; }
+.tpd-compartir .tpd-red-correo:hover, .tpd-compartir .tpd-red-copiar:hover { border-color: var(--tpd-acento); color: var(--tpd-acento); }
+.tpd-compartir .tpd-copiado { border-color: var(--tpd-acento); color: var(--tpd-acento); }
+
+/* ---------- Publicaciones puente hacia trucospadesarrollo.com ---------- */
+.tpd-meta > .tpd-sep:first-child { display: none; }
+.tpd-puente-datos { display: none; }
+/* Botón de llamada a la acción dentro de la entrada (<a class="tpd-destino tpd-boton">) */
+.tpd-texto a.tpd-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 14px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--tpd-acento);
+    color: var(--tpd-sobre-acento);
+    font: 700 17px/1.2 var(--tpd-fuente-texto);
+}
+.tpd-texto a.tpd-boton:hover { background: var(--tpd-texto); color: var(--tpd-sobre-acento); }
+.tpd-texto .tpd-portada { display: block; margin: 0 0 24px; border: 0; }
+.tpd-texto .tpd-portada img { display: block; width: 100%; height: auto; }
+.tpd-texto .tpd-nota { padding: 16px 20px; border: 1px solid var(--tpd-borde-fuerte); border-radius: 14px; background: var(--tpd-superficie-2); color: var(--tpd-texto-suave); font-size: 16px; }
+
+/* ---------- Paginación (como app-paginator) ---------- */
+.tpd-paginador { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 32px 0; }
+.tpd-pagina {
+    display: inline-grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--tpd-borde-fuerte);
+    border-radius: 999px;
+    color: var(--tpd-texto);
+    font: 600 16px/1 var(--tpd-fuente-texto);
+}
+.tpd-pagina:hover { border-color: var(--tpd-acento); color: var(--tpd-acento); }
+
+.tpd-aviso {
+    margin: 0 0 var(--tpd-hueco);
+    padding: 14px 20px;
+    border: 1px solid var(--tpd-borde-fuerte);
+    border-radius: 14px;
+    background: var(--tpd-superficie);
+    color: var(--tpd-texto-suave);
+}
+
+/* ---------- Comentarios (marcado estándar de Blogger) ---------- */
+.tpd-principal #comments {
+    margin-top: var(--tpd-hueco);
+    padding: 28px 32px;
+    border: 1px solid var(--tpd-borde);
+    border-radius: var(--tpd-radio);
+    background: var(--tpd-superficie);
+    color: var(--tpd-texto-lectura);
+}
+.tpd-principal #comments h4 { margin: 0 0 16px; font-size: 22px; }
+.tpd-principal #comments .comment-thread ol { padding: 0; list-style: none; }
+.tpd-principal #comments .comment-thread li { margin: 0 0 20px; }
+.tpd-principal #comments .user a, .tpd-principal #comments cite { color: var(--tpd-texto); font-style: normal; font-weight: 700; }
+.tpd-principal #comments .datetime a, .tpd-principal #comments .comment-footer { color: var(--tpd-texto-tenue); font-size: 13px; }
+.tpd-principal #comments .comment-actions a, .tpd-principal #comments .continue a { color: var(--tpd-acento); }
+.tpd-principal #comments .avatar-image-container { border-radius: 50%; overflow: hidden; }
+.tpd-principal #comment-editor { border-radius: var(--tpd-radio-sm); background: #fff; }
+
+/* ---------- Frases (como app-phrases) ---------- */
+.tpd-frases {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 24px 48px;
+    margin: clamp(48px, 8vw, 112px) 0 0;
+}
+.tpd-pergamino {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    width: min(100%, 520px);
+    aspect-ratio: 1;
+    margin: 0 0 0 auto;
+    padding: 24% 13%;
+    background: url("https://www.trucospadesarrollo.com/assets/img/banner/parchment.png") center / contain no-repeat;
+}
+.tpd-comillas { position: absolute; top: 22%; left: 9%; font: 110px/1 var(--tpd-fuente-firma); color: rgba(92, 58, 26, .45); }
+.tpd-cita {
+    margin: 0;
+    font: 500 clamp(1.15rem, 2.2vw, 1.6rem)/1.35 var(--tpd-fuente-condensada);
+    text-align: center;
+    color: var(--tpd-tinta);
+    text-shadow: 0 1px 0 rgba(245, 222, 179, .7);
+}
+.tpd-tinta { display: inline-block; }
+/* Frases largas: letra más pequeña para que quepan entre los pliegues del pergamino */
+.tpd-cita--larga { font-size: clamp(.95rem, 1.6vw, 1.2rem); }
+.tpd-autor {
+    margin-top: 16px;
+    font: 400 clamp(1.6rem, 3.4vw, 2.4rem)/1.1 var(--tpd-fuente-firma);
+    text-align: center;
+    color: var(--tpd-tinta);
+    text-shadow: 0 1px 0 rgba(245, 222, 179, .7);
+}
+
+.tpd-controles { display: flex; align-items: center; gap: 10px; margin-top: 32px; }
+.tpd-controles[hidden] { display: none; }
+.tpd-control {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--tpd-borde-fuerte);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--tpd-texto);
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease;
+}
+.tpd-control svg { width: 18px; height: 18px; fill: currentColor; }
+.tpd-control:hover { border-color: var(--tpd-acento); color: var(--tpd-acento); }
+.tpd-control:focus-visible { outline: 2px solid var(--tpd-acento); outline-offset: 3px; }
+.tpd-control .tpd-icono-play { display: none; }
+.tpd-control[aria-pressed='true'] .tpd-icono-play { display: block; }
+.tpd-control[aria-pressed='true'] .tpd-icono-pausa { display: none; }
+.tpd-frases-contador { margin-left: 8px; font: 400 22px/1 var(--tpd-fuente-condensada); color: var(--tpd-acento); font-variant-numeric: tabular-nums; }
+.tpd-frases-total { color: var(--tpd-texto-tenue); }
+
+/* ---------- Pie (como app-footer) ---------- */
+.tpd-pie { margin-top: clamp(48px, 8vw, 96px); border-top: 1px solid var(--tpd-borde); }
+.tpd-pie-fila { display: flex; flex-direction: column; align-items: flex-start; padding: 40px 0; }
+.tpd-pie-logo img { display: block; width: auto; height: 80px; margin: 12px 0; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .5)); }
+.tpd-pie-marca { font: 400 40px/1 var(--tpd-fuente-titulo); letter-spacing: .02em; color: var(--tpd-texto); }
+.tpd-pie-marca:hover { color: #ffef27; }
+.tpd-pie-redes { display: flex; gap: 8px; margin: 12px 0 16px; }
+.tpd-red {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, .1);
+}
+.tpd-red svg { width: 22px; height: 22px; fill: currentColor; }
+.tpd-red:hover { color: #fff; }
+.tpd-red-github:hover { background: #000; }
+.tpd-red-linkedin:hover { background: #0a66c2; }
+/* Contenedor a 17px y <small> dentro (≈ 15px), igual que el pie del proyecto */
+.tpd-pie-copy { margin: 0; font: 400 17px/1.5 var(--tpd-fuente-condensada); letter-spacing: .35em; color: #6c757d; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+    .tpd-columnas:has(.tpd-entrada) { grid-template-columns: minmax(0, 1fr); }
+    .tpd-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tpd-buscar { flex: 1 1 100%; }
+    .tpd-buscar input { box-sizing: border-box; width: 100%; }
+    .tpd-cabecera-fila { padding: 10px 0; }
+    .tpd-frases { grid-template-columns: minmax(0, 1fr); }
+    .tpd-pergamino { margin: 0 auto; }
+}
+@media (max-width: 575.98px) {
+    .tpd-rejilla { grid-template-columns: minmax(0, 1fr); }
+    .tpd-rejilla > li:first-child:has(.tpd-tarjeta) { grid-column: auto; }
+    .tpd-cuerpo { padding: 18px 20px 20px; }
+    .tpd-principal #comments { padding: 20px; }
+    .tpd-pergamino { padding: 22% 11%; }
+    .tpd-comillas { font-size: 68px; }
+    .tpd-pie-fila { align-items: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tpd-tarjeta, .tpd-marco img { transition: none; }
+    .tpd-tarjeta:hover { transform: none; }
+    .tpd-tarjeta:hover .tpd-marco img { transform: none; }
+}
+
+/* ---------- Pestaña Diseño de Blogger ----------
+   Blogger no pinta el contenido de los widgets en esta pestaña: solo cajas con su nombre.
+   Esto dibuja un esquema de la página real para saber dónde queda cada cosa. */
+body#layout { min-width: 0; padding: 16px; background: #f1f3f4; color: #202124; font: 400 14px/1.4 Roboto, Arial, sans-serif; }
+body#layout .tpd-saltar, body#layout .tpd-buscar, body#layout .tpd-cabecera-posts { display: none; }
+body#layout .tpd-cabecera, body#layout .tpd-principal, body#layout .tpd-pie { position: static; width: auto; margin: 0 0 16px; padding: 0; border: 0; background: none; backdrop-filter: none; }
+body#layout .tpd-contenedor { width: auto; max-width: none; margin: 0; padding: 0; }
+body#layout .tpd-cabecera-fila, body#layout .tpd-pie-fila { display: block; padding: 0; }
+body#layout .tpd-columnas { display: flex; gap: 16px; align-items: flex-start; }
+body#layout .tpd-entradas { flex: 1 1 64%; }
+body#layout .tpd-lateral { flex: 1 1 36%; }
+body#layout .section {
+    margin: 0;
+    padding: 34px 12px 12px;
+    border: 2px dashed #bdc1c6;
+    border-radius: 10px;
+    background: #fff;
+    position: relative;
+}
+body#layout .section::before {
+    position: absolute;
+    top: 9px;
+    left: 12px;
+    font: 700 11px/1 Roboto, Arial, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #b06000;
+}
+body#layout #header::before { content: "Cabecera · logo y título"; }
+body#layout #mainblog::before { content: "Publicaciones · rejilla de 3 en portada, entrada con lateral"; }
+body#layout #sidebartop::before { content: "Lateral · a la derecha en las entradas, debajo de las publicaciones en la portada"; }
+/* Las partes fijas de la plantilla se muestran como avisos: se editan en Tema → Editar HTML */
+body#layout .tpd-frases, body#layout .tpd-pie { display: block; padding: 14px 16px; border: 2px dashed #dadce0; border-radius: 10px; background: #fafafa; }
+body#layout .tpd-frases > *, body#layout .tpd-pie-fila > * { display: none; }
+body#layout .tpd-frases::before { content: "Frases · pergamino con las 32 frases (fijo en la plantilla, solo en portada)"; color: #5f6368; }
+body#layout .tpd-pie-fila::before { content: "Pie · Workface, Trucos pa' desarrollo, GitHub, LinkedIn y copyright (fijo en la plantilla)"; color: #5f6368; }
+]]></b:skin>
+</head>
+
+<body>
+<a class='tpd-saltar' href='#tpd-contenido'>Saltar al contenido</a>
+
+<header class='tpd-cabecera'>
+  <div class='tpd-contenedor tpd-cabecera-fila'>
+    <b:section class='tpd-marca' id='header' maxwidgets='1' showaddelement='no'>
+  <b:widget id='Header1' locked='true' title='TRUCOS PARA DESARROLLO (cabecera)' type='Header' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'/>
+      <b:widget-setting name='displayHeight'>0</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+      <b:widget-setting name='useImage'>false</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+      <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
+      <b:widget-setting name='displayWidth'>0</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <a class='tpd-logo' expr:href='data:blog.homepageUrl'><data:title/></a>
+    </b:includable>
+  </b:widget>
+    </b:section>
+    <form class='tpd-buscar' expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get' role='search'>
+      <label class='tpd-oculto' for='tpd-q'>Buscar en el blog</label>
+      <input id='tpd-q' name='q' placeholder='Buscar' type='search'/>
+    </form>
+  </div>
+</header>
+
+<main class='tpd-contenedor tpd-principal' id='tpd-contenido'>
+  <b:if cond='data:blog.url == data:blog.homepageUrl'>
+    <div class='tpd-cabecera-posts'>
+      <h2 class='tpd-seccion-titulo'>Publicaciones</h2>
+      <p class='tpd-seccion-pista'>Lo último del blog: trucos, guías y aprendizajes del día a día.</p>
+    </div>
+  </b:if>
+
+  <div class='tpd-columnas'>
+    <b:section class='tpd-entradas' id='mainblog' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Entradas del blog' type='Blog' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>true</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+      <b:widget-setting name='authorLabel'>By</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='showAuthor'>false</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='timestampLabel'>-</b:widget-setting>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>true</b:widget-setting>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+      <b:widget-setting name='backlinksLabel'/>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='top'>
+      <b:include data='top' name='status-message'/>
+      <ul class='tpd-rejilla blog-posts hfeed'>
+        <b:loop values='data:posts' var='post'>
+          <li>
+            <b:include data='post' name='post'/>
+            <b:if cond='data:blog.pageType == &quot;item&quot;'>
+              <b:if cond='data:post.showThreadedComments'>
+                <b:include data='post' name='threaded_comments'/>
+              <b:else/>
+                <b:include data='post' name='comments'/>
+              </b:if>
+            </b:if>
+            <b:if cond='data:blog.pageType == &quot;static_page&quot;'>
+              <b:if cond='data:post.showThreadedComments'>
+                <b:include data='post' name='threaded_comments'/>
+              <b:else/>
+                <b:include data='post' name='comments'/>
+              </b:if>
+            </b:if>
+          </li>
+        </b:loop>
+      </ul>
+      <b:include name='nextprev'/>
+    </b:includable>
+
+    <b:includable id='status-message'>
+      <b:if cond='data:navMessage'><p class='tpd-aviso'><data:navMessage/></p></b:if>
+    </b:includable>
+
+    <b:includable id='post' var='post'>
+      <b:if cond='data:blog.pageType != &quot;item&quot;'>
+      <b:if cond='data:blog.pageType != &quot;static_page&quot;'>
+        <!-- Listados: tarjeta con imagen, meta, título, resumen y "Leer más" -->
+        <article class='tpd-tarjeta hentry'>
+          <b:if cond='data:post.firstImageUrl'>
+            <a aria-hidden='true' class='tpd-marco' expr:href='data:post.url' tabindex='-1'><img alt='' expr:src='data:post.firstImageUrl' loading='lazy'/></a>
+          </b:if>
+          <div class='tpd-cuerpo'>
+            <b:include data='post' name='meta'/>
+            <h2 class='tpd-titulo entry-title'><a class='tpd-enlace' expr:href='data:post.url'><data:post.title/></a></h2>
+            <p class='tpd-resumen'><data:post.snippet/></p>
+            <span aria-hidden='true' class='tpd-leer'>Leer más →</span>
+          </div>
+          <b:loop values='data:post.labels' var='label'>
+            <b:if cond='data:label.name == &quot;trucospadesarrollo&quot;'>
+              <!-- Publicación puente: el script toma el enlace .tpd-destino del cuerpo y lo pone en la tarjeta -->
+              <div class='tpd-puente-datos' hidden='hidden'><data:post.body/></div>
+            </b:if>
+          </b:loop>
+        </article>
+      </b:if>
+      </b:if>
+      <b:if cond='data:blog.pageType == &quot;item&quot;'>
+        <b:include data='post' name='entrada'/>
+      </b:if>
+      <b:if cond='data:blog.pageType == &quot;static_page&quot;'>
+        <b:include data='post' name='entrada'/>
+      </b:if>
+    </b:includable>
+
+    <b:includable id='entrada' var='post'>
+      <!-- Entrada o página abierta: tipografía de lectura -->
+      <article class='tpd-entrada hentry'>
+        <a expr:name='data:post.id'/>
+        <h1 class='tpd-titulo-entrada entry-title'><data:post.title/></h1>
+        <b:if cond='data:blog.pageType != &quot;static_page&quot;'><b:include data='post' name='meta'/></b:if>
+        <div class='tpd-texto entry-content' expr:id='&quot;post-body-&quot; + data:post.id'><data:post.body/></div>
+        <div class='tpd-compartir'>
+          <span class='tpd-etiqueta'>Compartir</span>
+          <!-- Enlaces directos a cada red. Sin JavaScript funcionan con la URL tal cual; el script los completa codificados -->
+          <!-- X y Facebook desactivados: el blog no tiene esas redes. Para activarlos, quita este comentario.
+          <a class='tpd-pildora tpd-red-x' data-red='x' expr:href='&quot;https://x.com/intent/post?url=&quot; + data:post.canonicalUrl' rel='noopener' target='_blank'><svg aria-hidden='true' viewBox='0 0 16 16'><path d='M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z'/></svg>X</a>
+          <a class='tpd-pildora tpd-red-facebook' data-red='facebook' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.canonicalUrl' rel='noopener' target='_blank'><svg aria-hidden='true' viewBox='0 0 16 16'><path d='M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951'/></svg>Facebook</a>
+          -->
+          <a class='tpd-pildora tpd-red-correo' data-red='correo' expr:href='&quot;mailto:?body=&quot; + data:post.canonicalUrl'><svg aria-hidden='true' viewBox='0 0 16 16'><path d='M1.5 3h13A1.5 1.5 0 0 1 16 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5v-7A1.5 1.5 0 0 1 1.5 3zm.3 1.5L8 8.6l6.2-4.1H1.8zM14.5 5.9 8.4 9.9a.75.75 0 0 1-.8 0L1.5 5.9v5.6h13V5.9z'/></svg>Correo</a>
+          <button class='tpd-pildora tpd-red-copiar' data-red='copiar' hidden='hidden' type='button'><svg aria-hidden='true' viewBox='0 0 16 16'><path d='M6.4 9.6a.75.75 0 0 1 0-1.06l2.14-2.14a.75.75 0 1 1 1.06 1.06L7.46 9.6a.75.75 0 0 1-1.06 0zM4.6 7.8 3.2 9.2a2.25 2.25 0 0 0 3.18 3.18l1.42-1.4a.75.75 0 1 1 1.06 1.06l-1.42 1.4A3.75 3.75 0 0 1 2.14 8.14l1.4-1.42A.75.75 0 1 1 4.6 7.8zm6.8.4 1.4-1.4A2.25 2.25 0 0 0 9.62 3.62L8.2 5.02a.75.75 0 0 1-1.06-1.06l1.42-1.4a3.75 3.75 0 0 1 5.3 5.3l-1.4 1.42a.75.75 0 1 1-1.06-1.06z'/></svg><span>Copiar enlace</span></button>
+          <b:if cond='data:post.editUrl'>
+            <span expr:class='&quot;item-control &quot; + data:post.adminClass'><a class='tpd-pildora' expr:href='data:post.editUrl'>Editar</a></span>
+          </b:if>
+        </div>
+      </article>
+    </b:includable>
+
+    <b:includable id='meta' var='post'>
+      <div class='tpd-meta'>
+        <b:loop values='data:post.labels' var='label'>
+          <b:if cond='data:label.name != &quot;trucospadesarrollo&quot;'><a class='tpd-pildora' expr:href='data:label.url' rel='tag'><data:label.name/></a></b:if>
+        </b:loop>
+        <b:if cond='data:post.labels'><span aria-hidden='true' class='tpd-sep'>·</span></b:if>
+        <time class='published' expr:datetime='data:post.timestampISO8601'><data:post.timestamp/></time>
+        <b:if cond='data:post.allowComments'>
+          <b:if cond='data:post.numComments != 0'>
+            <span aria-hidden='true' class='tpd-sep'>·</span>
+            <span><data:post.numComments/> <b:if cond='data:post.numComments == 1'>comentario<b:else/>comentarios</b:if></span>
+          </b:if>
+        </b:if>
+      </div>
+    </b:includable>
+
+    <b:includable id='nextprev'>
+      <nav aria-label='Paginación' class='tpd-paginador'>
+        <b:if cond='data:newerPageUrl'>
+          <a class='tpd-pagina' expr:href='data:newerPageUrl'>← <data:newerPageTitle/></a>
+        </b:if>
+        <b:if cond='data:blog.url != data:blog.homepageUrl'>
+          <a class='tpd-pagina' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+        </b:if>
+        <b:if cond='data:olderPageUrl'>
+          <a class='tpd-pagina' expr:href='data:olderPageUrl'><data:olderPageTitle/> →</a>
+        </b:if>
+      </nav>
+    </b:includable>
+
+    <!-- Comentarios: includables estándar de Blogger -->
+<b:includable id='backlinkDeleteIcon' var='backlink'>
+  <span expr:class='&quot;item-control &quot; + data:backlink.adminClass'>
+    <a expr:href='data:backlink.deleteUrl' expr:title='data:top.deleteBacklinkMsg'>
+      <img src='//www.blogger.com/img/icon_delete13.gif'/>
+    </a>
+  </span>
+</b:includable>
+<b:includable id='backlinks' var='post'/>
+<b:includable id='comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <h4 id='comment-post-message'>
+        <a expr:id='data:widget.instanceId + &quot;_comment-editor-toggle-link&quot;' href='javascript:void(0)'><data:postCommentMsg/></a></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' frameborder='0' height='410' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <h4 id='comment-post-message'><data:postCommentMsg/></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' frameborder='0' height='410' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.friendConnectJs/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;, &#39;<data:post.communityId/>&#39;);
+    </script>
+  </div>
+</b:includable>
+<b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:top.deleteCommentMsg'>
+        <img src='//www.blogger.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+<b:includable id='comment_count_picker' var='post'>
+  <b:if cond='data:post.commentSource == 1'>
+    <span class='cmt_count_iframe_holder' expr:data-count='data:post.numComments' expr:data-onclick='data:post.addCommentOnclick' expr:data-post-url='data:post.url' expr:data-url='data:post.canonicalUrl'>
+    </span>
+  <b:else/>
+    <a class='comment-link' expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'>
+      <data:post.commentLabelFull/>:
+    </a>
+  </b:if>
+</b:includable>
+<b:includable id='comment_picker' var='post'>
+  <b:if cond='data:post.commentSource == 1'>
+    <b:include data='post' name='iframe_comments'/>
+  <b:else/>
+    <b:if cond='data:post.showThreadedComments'>
+      <b:include data='post' name='threaded_comments'/>
+    <b:else/>
+      <b:include data='post' name='comments'/>
+    </b:if>
+  </b:if>
+</b:includable>
+<b:includable id='comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+      <h4>
+        <b:if cond='data:post.numComments == 1'>
+          1 <data:commentLabel/>:
+        <b:else/>
+          <data:post.numComments/> <data:commentLabelPlural/>:
+        </b:if>
+      </h4>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'><data:post.oldestLinkText/></a>
+          &#160;
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'><data:post.olderLinkText/></a>
+          &#160;
+          <data:post.commentRangeText/>
+          &#160;
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'><data:post.newerLinkText/></a>
+          &#160;
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'><data:post.newestLinkText/></a>
+        </span>
+      </b:if>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <dl expr:class='data:post.avatarIndentClass' id='comments-block'>
+          <b:loop values='data:post.comments' var='comment'>
+            <dt expr:class='&quot;comment-author &quot; + data:comment.authorClass' expr:id='data:comment.anchorName'>
+              <b:if cond='data:comment.favicon'>
+                <img expr:src='data:comment.favicon' height='16px' style='margin-bottom:-2px;' width='16px'/>
+              </b:if>
+              <a expr:name='data:comment.anchorName'/>
+              <b:if cond='data:blog.enabledCommentProfileImages'>
+                <data:comment.authorAvatarImage/>
+              </b:if>
+              <b:if cond='data:comment.authorUrl'>
+                <a expr:href='data:comment.authorUrl' rel='nofollow'><data:comment.author/></a>
+              <b:else/>
+                <data:comment.author/>
+              </b:if>
+              <data:commentPostedByMsg/>
+            </dt>
+            <dd class='comment-body' expr:id='data:widget.instanceId + data:comment.cmtBodyIdPostfix'>
+              <b:if cond='data:comment.isDeleted'>
+                <span class='deleted-comment'><data:comment.body/></span>
+              <b:else/>
+                <p>
+                  <data:comment.body/>
+                </p>
+              </b:if>
+            </dd>
+            <dd class='comment-footer'>
+              <span class='comment-timestamp'>
+                <a expr:href='data:comment.url' title='comment permalink'>
+                  <data:comment.timestamp/>
+                </a>
+                <b:include data='comment' name='commentDeleteIcon'/>
+              </span>
+            </dd>
+          </b:loop>
+        </dl>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+            <data:post.oldestLinkText/>
+          </a>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+            <data:post.olderLinkText/>
+          </a>
+          &#160;
+          <data:post.commentRangeText/>
+          &#160;
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+            <data:post.newerLinkText/>
+          </a>
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+            <data:post.newestLinkText/>
+          </a>
+        </span>
+      </b:if>
+
+      <p class='comment-footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='comment-form'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <a expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'><data:postCommentMsg/></a>
+          </b:if>
+        </b:if>
+
+      </p>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+    <div id='backlinks-container'>
+    <div expr:id='data:widget.instanceId + &quot;_backlinks-container&quot;'>
+       <b:if cond='data:post.showBacklinks'>
+         <b:include data='post' name='backlinks'/>
+       </b:if>
+    </div>
+    </div>
+  </div>
+</b:includable>
+<b:includable id='iframe_comments' var='post'>
+
+  <b:if cond='data:post.allowComments'>
+    <script expr:src='data:post.commentSrc' type='text/javascript'/>
+    <div class='cmt_iframe_holder'/>
+
+    <b:if cond='data:post.embedCommentForm == &quot;false&quot;'>
+      <a expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'><data:postCommentMsg/></a>
+    </b:if>
+  </b:if>
+</b:includable>
+<b:includable id='threaded-comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' frameborder='0' height='410' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' frameborder='0' height='410' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.friendConnectJs/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;, &#39;<data:post.communityId/>&#39;);
+    </script>
+  </div>
+</b:includable>
+<b:includable id='threaded_comment_js' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+
+  <script type='text/javascript'>
+    (function() {
+      var items = <data:post.commentJso/>;
+      var msgs = <data:post.commentMsgs/>;
+      var config = <data:post.commentConfig/>;
+
+// <![CDATA[
+      var cursor = null;
+      if (items && items.length > 0) {
+        cursor = parseInt(items[items.length - 1].timestamp) + 1;
+      }
+
+      var bodyFromEntry = function(entry) {
+        if (entry.gd$extendedProperty) {
+          for (var k in entry.gd$extendedProperty) {
+            if (entry.gd$extendedProperty[k].name == 'blogger.contentRemoved') {
+              return '<span class="deleted-comment">' + entry.content.$t + '</span>';
+            }
+          }
+        }
+        return entry.content.$t;
+      }
+
+      var parse = function(data) {
+        cursor = null;
+        var comments = [];
+        if (data && data.feed && data.feed.entry) {
+          for (var i = 0, entry; entry = data.feed.entry[i]; i++) {
+            var comment = {};
+            // comment ID, parsed out of the original id format
+            var id = /blog-(\d+).post-(\d+)/.exec(entry.id.$t);
+            comment.id = id ? id[2] : null;
+            comment.body = bodyFromEntry(entry);
+            comment.timestamp = Date.parse(entry.published.$t) + '';
+            if (entry.author && entry.author.constructor === Array) {
+              var auth = entry.author[0];
+              if (auth) {
+                comment.author = {
+                  name: (auth.name ? auth.name.$t : undefined),
+                  profileUrl: (auth.uri ? auth.uri.$t : undefined),
+                  avatarUrl: (auth.gd$image ? auth.gd$image.src : undefined)
+                };
+              }
+            }
+            if (entry.link) {
+              if (entry.link[2]) {
+                comment.link = comment.permalink = entry.link[2].href;
+              }
+              if (entry.link[3]) {
+                var pid = /.*comments\/default\/(\d+)\?.*/.exec(entry.link[3].href);
+                if (pid && pid[1]) {
+                  comment.parentId = pid[1];
+                }
+              }
+            }
+            comment.deleteclass = 'item-control blog-admin';
+            if (entry.gd$extendedProperty) {
+              for (var k in entry.gd$extendedProperty) {
+                if (entry.gd$extendedProperty[k].name == 'blogger.itemClass') {
+                  comment.deleteclass += ' ' + entry.gd$extendedProperty[k].value;
+                }
+              }
+            }
+            comments.push(comment);
+          }
+        }
+        return comments;
+      };
+
+      var paginator = function(callback) {
+        if (hasMore()) {
+          var url = config.feed + '?alt=json&v=2&orderby=published&reverse=false&max-results=50';
+          if (cursor) {
+            url += '&published-min=' + new Date(cursor).toISOString();
+          }
+          window.bloggercomments = function(data) {
+            var parsed = parse(data);
+            cursor = parsed.length < 50 ? null
+                : parseInt(parsed[parsed.length - 1].timestamp) + 1
+            callback(parsed);
+            window.bloggercomments = null;
+          }
+          url += '&callback=bloggercomments';
+          var script = document.createElement('script');
+          script.type = 'text/javascript';
+          script.src = url;
+          document.getElementsByTagName('head')[0].appendChild(script);
+        }
+      };
+      var hasMore = function() {
+        return !!cursor;
+      };
+      var getMeta = function(key, comment) {
+        if ('iswriter' == key) {
+          var matches = !!comment.author
+              && comment.author.name == config.authorName
+              && comment.author.profileUrl == config.authorUrl;
+          return matches ? 'true' : '';
+        } else if ('deletelink' == key) {
+          return config.baseUri + '/delete-comment.g?blogID='
+               + config.blogId + '&postID=' + comment.id;
+        } else if ('deleteclass' == key) {
+          return comment.deleteclass;
+        }
+        return '';
+      };
+
+      var replybox = null;
+      var replyUrlParts = null;
+      var replyParent = undefined;
+
+      var onReply = function(commentId, domId) {
+        if (replybox == null) {
+          // lazily cache replybox, and adjust to suit this style:
+          replybox = document.getElementById('comment-editor');
+          if (replybox != null) {
+            replybox.height = '250px';
+            replybox.style.display = 'block';
+            replyUrlParts = replybox.src.split('#');
+          }
+        }
+        if (replybox && (commentId !== replyParent)) {
+          document.getElementById(domId).insertBefore(replybox, null);
+          replybox.src = replyUrlParts[0]
+              + (commentId ? '&parentID=' + commentId : '')
+              + '#' + replyUrlParts[1];
+          replyParent = commentId;
+        }
+      };
+
+      var hash = (window.location.hash || '#').substring(1);
+      var startThread, targetComment;
+      if (/^comment-form_/.test(hash)) {
+        startThread = hash.substring('comment-form_'.length);
+      } else if (/^c[0-9]+$/.test(hash)) {
+        targetComment = hash.substring(1);
+      }
+
+      // Configure commenting API:
+      var configJso = {
+        'maxDepth': config.maxThreadDepth
+      };
+      var provider = {
+        'id': config.postId,
+        'data': items,
+        'loadNext': paginator,
+        'hasMore': hasMore,
+        'getMeta': getMeta,
+        'onReply': onReply,
+        'rendered': true,
+        'initComment': targetComment,
+        'initReplyThread': startThread,
+        'config': configJso,
+        'messages': msgs
+      };
+
+      var render = function() {
+        if (window.goog && window.goog.comments) {
+          var holder = document.getElementById('comment-holder');
+          window.goog.comments.render(holder, provider);
+        }
+      };
+
+      // render now, or queue to render when library loads:
+      if (window.goog && window.goog.comments) {
+        render();
+      } else {
+        window.goog = window.goog || {};
+        window.goog.comments = window.goog.comments || {};
+        window.goog.comments.loadQueue = window.goog.comments.loadQueue || [];
+        window.goog.comments.loadQueue.push(render);
+      }
+    })();
+// ]]>
+  </script>
+</b:includable>
+<b:includable id='threaded_comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <h4><data:post.commentLabelFull/>:</h4>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threaded_comment_js'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threaded-comment-form'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+    <div id='backlinks-container'>
+    <div expr:id='data:widget.instanceId + &quot;_backlinks-container&quot;'>
+       <b:if cond='data:post.showBacklinks'>
+         <b:include data='post' name='backlinks'/>
+       </b:if>
+    </div>
+    </div>
+  </div>
+</b:includable>
+  </b:widget>
+    </b:section>
+
+    <aside class='tpd-lateral'>
+      <b:section class='tpd-widgets' id='sidebartop' preferred='yes'>
+  <b:widget id='Image2' locked='false' title='' type='Image'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgnFRpEaEng_rnMelccQBio78l84U8-hQdoBIoqKPylsqGeM_JLGXiBIdILGfMQwj8XqB5BFwpr4D2ju0GzHIaQjOp70WpnLeN4e5ORL20vlK9JfjWx5pNeXwC-im53hJ6aQW7UrAp85Nw/s951/lOGO.png</b:widget-setting>
+      <b:widget-setting name='displayHeight'>275</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>951</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+      <b:widget-setting name='displayWidth'>951</b:widget-setting>
+      <b:widget-setting name='link'>https://maximo2014.blogspot.com/</b:widget-setting>
+      <b:widget-setting name='caption'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <b:if cond='data:title != &quot;&quot;'>
+        <h2 class='tpd-etiqueta'><data:title/></h2>
+        <b:if cond='data:link'>
+          <a expr:href='data:link'><img expr:alt='data:title' expr:height='data:height' expr:src='data:sourceUrl' expr:width='data:width' loading='lazy'/></a>
+        <b:else/>
+          <img expr:alt='data:title' expr:height='data:height' expr:src='data:sourceUrl' expr:width='data:width' loading='lazy'/>
+        </b:if>
+      <b:else/>
+        <b:if cond='data:link'>
+          <a expr:href='data:link'><img alt='' class='tpd-imagen-sola' expr:height='data:height' expr:src='data:sourceUrl' expr:width='data:width' loading='lazy'/></a>
+        <b:else/>
+          <img alt='' class='tpd-imagen-sola' expr:height='data:height' expr:src='data:sourceUrl' expr:width='data:width' loading='lazy'/>
+        </b:if>
+      </b:if>
+      <b:if cond='data:caption'><span class='tpd-leyenda'><data:caption/></span></b:if>
+      <b:include name='quickedit'/>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML2' locked='false' title='Menú' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div id="mySidenav" class="sidenav">
+	<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+
+	<div class="columnas">
+		<div class="colum1">
+			<!-- ANGULAR -->
+			<h2>Angular</h2>
+			<a href="https://maximo2014.blogspot.com/2019/06/angular-ejemplo-de-componentes.html">Componentes</a>
+			<a href="https://maximo2014.blogspot.com/2019/06/angular-expresiones-regulares-con.html">Expresiones regulares con Validators (validar campos)</a>
+			<a href="https://maximo2014.blogspot.com/2019/06/angular-modulos-con-prime-ng.html">Módulos</a>
+			<a href="https://maximo2014.blogspot.com/2019/07/angular-ngfor.html">ngFor</a>
+			<a href="https://maximo2014.blogspot.com/2019/01/angular-requerimientos-de-instalacion.html">Requerimientos instalación local</a>
+			<a href="https://maximo2014.blogspot.com/2019/06/angular-ejemplo-de-rutas.html">Rutas</a>
+			<a href="https://maximo2014.blogspot.com/2019/06/angular-ejemplo-de-servicios.html">Servicios</a>
+			<a href="https://www.trucospadesarrollo.com/blog/angular/subir-proyecto-angular-a-githubpages">Subir proyecto Angular a GitHub Pages</a>
+
+			<!-- BOOTSTRAP -->
+			<a href="https://maximo2014.blogspot.com/2018/12/bootstrap-337.html"><h2>Bootstrap</h2></a>
+			<a href="https://maximo2014.blogspot.com/2018/05/columnas-bootstrap.html">Columnas</a>
+			<a href="https://maximo2014.blogspot.com/2019/08/bootstrap-portafolio-001.html">Portafolio 01</a>
+
+			<!-- CSS -->
+			<a href="https://maximo2014.blogspot.com/p/blog-page_42.html"><h2>CSS</h2></a>
+			<a href="https://maximo2014.blogspot.com/2018/12/css-flexbox-order.html">Flexbox order</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/css-hover-en-imagen-a.html">Hover en imagen A</a>
+			<a href="https://maximo2014.blogspot.com/2018/04/introduccion-las-variables-css.html">Introducción a las variables</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/css-media-queries.html">Media Queries</a>
+			<a href="https://maximo2014.blogspot.com/2018/06/menu-de-navegacion-lateral-izquierda.html">Menú de navegación A</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/prueba-codepen.html">Slider A</a>
+			<a href="https://maximo2014.blogspot.com/2019/01/css-transition.html">Transition</a>
+
+			<!-- DEVELOPER -->
+			<a href="https://www.trucospadesarrollo.com/blog/developer"><h2>DEVELOPER</h2></a>
+			<a href="https://www.trucospadesarrollo.com/blog/developer/busqueda-de-empleo-como-desarrollador-herramientas-y-sugerencias">Búsqueda de empleo como desarrollador, herramientas y sugerencias</a>
+		</div>
+		<div class="colum1">
+			<!-- HTML -->
+			<a href="https://maximo2014.blogspot.com/p/referencias-html.html"><h2>HTML</h2></a>
+			<a href="https://maximo2014.blogspot.com/2018/08/dos-manera-de-agregar-una-fuente-tu-web.html">Agregar una fuente</a>
+			<a href="https://maximo2014.blogspot.com/2018/12/google-fonts-favoritas.html">Google Fonts Favoritas</a>
+			<a href="https://maximo2014.blogspot.com/2018/12/html-iconos-y-simbolos-constantes.html">Íconos y símbolos constantes</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/html-link-para-whatsapp-web.html">Link para whatsapp web</a>
+
+			<!-- IA -->
+			<a href="https://www.trucospadesarrollo.com/blog/ia"><h2>IA</h2></a>
+			<a href="https://www.trucospadesarrollo.com/blog/ia/jerga-y-los-terminos-que-se-usan-sobre-ia-actualmente">Jerga y los términos que se usan sobre IA actualmente</a>
+
+			<!-- JAVASCRIPT -->
+			<a href="https://maximo2014.blogspot.com/p/javascript-inicios.html"><h2>Javascript</h2></a>
+			<a href="https://maximo2014.blogspot.com/2018/12/javascript-onclick-abrir-link.html">Abrir link con Javascript</a>
+			<a href="https://maximo2014.blogspot.com/2019/06/javascript-jsons-y-contenidos.html">JSONs y contenidos</a>
+
+			<!-- LINUX -->
+			<h2>Linux</h2>
+			<a href="https://maximo2014.blogspot.com/2018/10/comandos-debian-9.html">Comandos para Debian</a>
+			<a href="https://maximo2014.blogspot.com/2018/06/repositorior-para-linux-mint.html">Comandos para Mint</a>
+
+			<!-- PHP -->
+			<h2>PHP</h2>
+			<a href="https://maximo2014.blogspot.com/2019/08/php-interaccion-con-ajax.html">Interacción con AJAX</a>
+
+			<!-- SQL-PHPMYADMIN -->
+			<h2>SQL-phpmyadmin</h2>
+			<a href="https://maximo2014.blogspot.com/2019/08/sentencias-import-urlhttpsfonts.html">Proceso SQL para phpMyAdmin</a>
+
+			<!-- SUBLIME TEXT -->
+			<h2>Sublime Text</h2>
+			<a href="https://maximo2014.blogspot.com/2018/05/ajuste-de-linea-en-sublime-text.html">Ajuste de línea</a>
+			<a href="https://maximo2014.blogspot.com/2018/05/controles-rapidos-para-sublime-text.html">Controles rápidos</a>
+			<a href="https://maximo2014.blogspot.com/2018/06/desarrolla-en-vivo-con-sublime-text-y.html">Desarrolla en vivo con SUBLIME TEXT</a>
+			<a href="https://maximo2014.blogspot.com/2018/10/sftp-package-sublime-ejemplo-configurado.html">Package SFTP - Ejemplo configurado</a>
+			<a href="https://maximo2014.blogspot.com/2018/04/configuracion-sublime-text-3-para.html">Packages recomendados</a>
+		</div>
+		<div class="colum1">
+			<!-- WORDPRESS -->
+			<h2>Wordpress</h2>
+			<a href="https://maximo2014.blogspot.com/2018/12/wordpress-agregar-buscado-al-menu-de.html">Agregar Buscador al menú de navegación</a>
+			<a href="https://maximo2014.blogspot.com/2018/12/wordpress-agregar-el-cdn-de-un.html">Agregar el CDN de un framework en el funtions-php</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/wordpress-agregar-extractos-en-las.html">Agregar extracto del post(entrada)</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/wordpress-agregar-shortcode.html">Agregar un shortcode</a>
+			<a href="https://maximo2014.blogspot.com/2019/02/wordpress-crear-plantilla.html">Crear plantilla</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/wordpress-boton-activo-del-header.html">Dejar botón activo del menú nav</a>
+			<a href="https://maximo2014.blogspot.com/2018/10/wordpress-descripcion-de-la-plantilla.html">Descripción del tema en el "style.css"</a>
+			<a href="https://maximo2014.blogspot.com/2018/05/editar-el-placeholder.html">Editar el placeholder</a>
+			<a href="https://maximo2014.blogspot.com/2019/05/wordpress-functions-php-configurado.html">Functions - php configurado</a>
+			<a href="https://maximo2014.blogspot.com/2018/10/llamar-plantilla.html">Llamar plantilla</a>
+			<a href="https://maximo2014.blogspot.com/2019/02/wordpress-personalizar-el-login.html">Personalizar el login</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/wordpress-plugin-advance-custom.html">Plugin Advance Custom</a>
+			<a href="https://maximo2014.blogspot.com/2019/03/wordpress-plugin-qtranslate-x.html">Plugin QTranslate - X</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/wordpress-plugines-recomendados.html">Plugines recomendados</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/wordpress-quitar-error-http-al-subir.html">Quitar error HTTP al subir imágenes</a>
+			<a href="https://maximo2014.blogspot.com/2018/12/wordpress-trabajar-local.html">Trabajando local</a>
+			<a href="https://maximo2014.blogspot.com/2018/12/wordpress-postentradas-traer-elementos.html">Traer elementos de los post (entradas)</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/wordpress-traer-elementos.html">Traer elementos en general</a>
+
+			<!-- WORDPRESS - WOOCOMMERCE -->
+			<h2>Wordpress - Woocommerce</h2>
+			<a href="https://maximo2014.blogspot.com/2018/11/wordpress-woocommerce-cargar-area-de.html">Cargar área de widgets</a>
+			<a href="https://maximo2014.blogspot.com/2019/03/woocommerce-edicion-de-pagina-de.html">Edición de página de productos</a>
+			<a href="https://maximo2014.blogspot.com/2018/11/wordpress-woocommerce-sacar-categoria.html">Sacar categoría de producto</a>
+			<a href="https://maximo2014.blogspot.com/2019/03/woocommerce-traer-elementos.html">Traer elementos</a>
+		</div>
+	</div>
+</div>
+
+<span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
+
+<script>
+  function openNav() {
+    document.getElementById("mySidenav").style.width = "80%";
+  }
+  function closeNav() {
+    document.getElementById("mySidenav").style.width = "0";
+  }
+</script>
+
+<style>
+  @import url(https://fonts.googleapis.com/css?family=Patua+One);
+  @import url(
+    https://fonts.googleapis.com/css?family=Lato:100,
+    100i,
+    300,
+    300i,
+    400,
+    400i,
+    700,
+    700i,
+    900,
+    900i
+  );
+  @import url(
+    https://fonts.googleapis.com/css?family=PT+Sans:400,
+    400i,
+    700,
+    700i
+  );
+  .colum1 {
+    border-left: 1px solid #fff;
+    padding-left: 15px;
+  }
+  .colum1 h2 {
+    font-weight: 400;
+    font-family: "Patua One", cursive;
+    font-size: 1.2em;
+    color: #1fa2e1;
+    margin-top: 20px;
+    letter-spacing: 0px;
+    margin-bottom: 5px;
+  }
+  .colum1 a,
+  .fgeneral p {
+    font-family: Lato, sans-serif;
+    font-size: 16px;
+  }
+  .colum1 a:hover {
+    transform: scale(1.05);
+  }
+  .fgeneral p b {
+    font-family: "PT Sans", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #5d6d7e;
+    background: #fff;
+    padding: 0 20px;
+    border: 1px dashed;
+  }
+  .tblanco p,
+  .tblanco xmp {
+    padding: 0 0 20px 25px;
+    color: #fff;
+  }
+  .tblanco {
+    width: 85%;
+    background: #2f2f2f;
+    border-radius: 5px;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.7),
+      0 4px 20px 0 rgba(0, 0, 0, 0.19);
+    margin-top: 45px;
+    margin-left: 25px;
+    margin-bottom: 45px;
+  }
+  .tblanco h2 {
+    background-color: #2f2f2f;
+    color: #1fa2e1;
+    border-radius: 6px 6px 0 0;
+    width: 59px;
+    position: relative;
+    bottom: 14px;
+    right: 13px;
+    text-align: center;
+    transform: rotate(-30deg);
+    font-size: 16px;
+  }
+  .tblanco p {
+    font-family: "Overpass Mono", monospace;
+  }
+  .tblanco p b {
+    font-family: Lato, sans-serif;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 500;
+  }
+  .columnas {
+    display: flex;
+    justify-content: space-evenly;
+  }
+  .sidenav {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    background-color: #2f2f2f;
+    overflow-x: hidden;
+    transition: 0.8s;
+    padding-top: 60px;
+  }
+  .sidenav a {
+    text-decoration: none;
+    color: #fff;
+    display: block;
+    transition: 0.3s;
+  }
+  .sidenav a:hover {
+    color: #f1f1f1;
+  }
+  .sidenav .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+  }
+  @media screen and (max-height: 450px) {
+    .sidenav {
+      padding-top: 15px;
+    }
+    .sidenav a {
+      font-size: 18px;
+    }
+  }
+</style>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <b:if cond='data:title != &quot;&quot;'><h2 class='tpd-etiqueta'><data:title/></h2></b:if>
+      <div class='tpd-html'><data:content/></div>
+      <b:include name='quickedit'/>
+    </b:includable>
+  </b:widget>
+  <b:widget id='Label2' locked='false' title='Categorías' type='Label'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+      <b:widget-setting name='display'>CLOUD</b:widget-setting>
+      <b:widget-setting name='selectedLabelsList'/>
+      <b:widget-setting name='showType'>ALL</b:widget-setting>
+      <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <b:if cond='data:title != &quot;&quot;'><h2 class='tpd-etiqueta'><data:title/></h2></b:if>
+      <ul class='tpd-pildoras'>
+        <b:loop values='data:labels' var='label'>
+          <li>
+            <b:if cond='data:blog.url == data:label.url'>
+              <span class='tpd-pildora is-actual'><data:label.name/><b:if cond='data:showFreqNumbers'> <span class='tpd-contador'><data:label.count/></span></b:if></span>
+            <b:else/>
+              <a class='tpd-pildora' expr:href='data:label.url'><data:label.name/><b:if cond='data:showFreqNumbers'> <span class='tpd-contador'><data:label.count/></span></b:if></a>
+            </b:if>
+          </li>
+        </b:loop>
+      </ul>
+      <b:include name='quickedit'/>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML1' locked='false' title='Galería de círculos' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<a href="https://www.w3c.es/" target="_blank">Consorcio W3C de españa</a><br />
+
+<a href="http://www.enter.co/" target="_blank">Revista ENTER</a><br />
+
+<a href="https://www.neoteo.com/" target="_blank">NEOTEO</a>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <b:if cond='data:title != &quot;&quot;'><h2 class='tpd-etiqueta'><data:title/></h2></b:if>
+      <div class='tpd-html'><data:content/></div>
+      <b:include name='quickedit'/>
+    </b:includable>
+  </b:widget>
+  <b:widget id='Image3' locked='false' title='Portafolios diseñados en bootstrap' type='Image'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihkU_bpul5Lfzb-fRhdvFowO-0FKiyTuS2CEMRmsYlnKyL1hxkGcTa4TrdgustUo2rP7kyZ2BUJg6kP-kaFN15AQCUPLvZT2uP77kgvO7QTC7BQQjrQgsJDBIBCVV5dKIgRtAzhaWwX1A/s951/Portafolio-2.png</b:widget-setting>
+      <b:widget-setting name='displayHeight'>645</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>951</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+      <b:widget-setting name='displayWidth'>476</b:widget-setting>
+      <b:widget-setting name='link'>https://maximo2014.blogspot.com/2019/08/bootstrap-portafolio-001.html</b:widget-setting>
+      <b:widget-setting name='caption'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <b:if cond='data:title != &quot;&quot;'>
+        <h2 class='tpd-etiqueta'><data:title/></h2>
+        <b:if cond='data:link'>
+          <a expr:href='data:link'><img expr:alt='data:title' expr:height='data:height' expr:src='data:sourceUrl' expr:width='data:width' loading='lazy'/></a>
+        <b:else/>
+          <img expr:alt='data:title' expr:height='data:height' expr:src='data:sourceUrl' expr:width='data:width' loading='lazy'/>
+        </b:if>
+      <b:else/>
+        <b:if cond='data:link'>
+          <a expr:href='data:link'><img alt='' class='tpd-imagen-sola' expr:height='data:height' expr:src='data:sourceUrl' expr:width='data:width' loading='lazy'/></a>
+        <b:else/>
+          <img alt='' class='tpd-imagen-sola' expr:height='data:height' expr:src='data:sourceUrl' expr:width='data:width' loading='lazy'/>
+        </b:if>
+      </b:if>
+      <b:if cond='data:caption'><span class='tpd-leyenda'><data:caption/></span></b:if>
+      <b:include name='quickedit'/>
+    </b:includable>
+  </b:widget>
+      </b:section>
+    </aside>
+  </div>
+
+  <b:if cond='data:blog.url == data:blog.homepageUrl'>
+    <section aria-labelledby='tpd-frases-titulo' class='tpd-frases'>
+      <div>
+        <h2 class='tpd-seccion-titulo' id='tpd-frases-titulo'>Frases</h2>
+        <p class='tpd-seccion-pista'>Ideas que me acompañan mientras programo.</p>
+        <div class='tpd-controles' hidden='hidden'>
+          <button aria-label='Frase anterior' class='tpd-control' data-frase='anterior' type='button'><svg aria-hidden='true' viewBox='0 0 16 16'><path d='M15 8a.5.5 0 0 0-.5-.5H2.7l3.15-3.15a.5.5 0 1 0-.7-.7l-4 4a.5.5 0 0 0 0 .7l4 4a.5.5 0 0 0 .7-.7L2.7 8.5h11.8A.5.5 0 0 0 15 8z'/></svg></button>
+          <button aria-label='Pausar frases' aria-pressed='false' class='tpd-control' data-frase='pausa' type='button'><svg aria-hidden='true' class='tpd-icono-pausa' viewBox='0 0 16 16'><path d='M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z'/></svg><svg aria-hidden='true' class='tpd-icono-play' viewBox='0 0 16 16'><path d='m11.6 8.7-6.4 3.7c-.54.3-1.2-.08-1.2-.7V4.3c0-.62.66-1 1.2-.7l6.4 3.7a.8.8 0 0 1 0 1.4z'/></svg></button>
+          <button aria-label='Frase siguiente' class='tpd-control' data-frase='siguiente' type='button'><svg aria-hidden='true' viewBox='0 0 16 16'><path d='M1 8a.5.5 0 0 1 .5-.5h11.8L10.15 4.35a.5.5 0 1 1 .7-.7l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7l3.15-3.15H1.5A.5.5 0 0 1 1 8z'/></svg></button>
+          <span class='tpd-frases-contador'><span aria-hidden='true'><span class='tpd-frases-actual'>01</span> <span class='tpd-frases-total'>/ 01</span></span></span>
+        </div>
+      </div>
+      <figure aria-live='off' class='tpd-pergamino'>
+        <span aria-hidden='true' class='tpd-comillas'>&#8220;</span>
+        <blockquote class='tpd-cita'>Somos arquitectos de nuestro propio destino.</blockquote>
+        <figcaption class='tpd-autor'>Albert Einstein</figcaption>
+      </figure>
+    </section>
+  </b:if>
+</main>
+
+<footer class='tpd-pie'>
+  <div class='tpd-contenedor tpd-pie-fila'>
+    <a class='tpd-pie-logo' href='https://2014maximo.github.io/workface' rel='noopener' target='_blank'>
+      <img alt='Workface' height='80' src='https://www.trucospadesarrollo.com/assets/img/icons/logo-workface-white.png'/>
+    </a>
+    <a class='tpd-pie-marca' href='https://www.trucospadesarrollo.com'>TRUCOS PA&#39; DESARROLLO</a>
+    <div class='tpd-pie-redes'>
+      <a aria-label='GitHub' class='tpd-red tpd-red-github' href='https://github.com/2014maximo' rel='noopener' target='_blank'>
+        <svg aria-hidden='true' viewBox='0 0 16 16'><path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z'/></svg>
+      </a>
+      <a aria-label='LinkedIn' class='tpd-red tpd-red-linkedin' href='https://linkedin.com/in/alex-uriel-munoz' rel='noopener' target='_blank'>
+        <svg aria-hidden='true' viewBox='0 0 16 16'><path d='M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.64v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z'/></svg>
+      </a>
+    </div>
+    <p class='tpd-pie-copy'><small>&#174; <script type='text/javascript'>document.write(new Date().getFullYear());</script> — Alex Muñoz — Developer</small></p>
+  </div>
+</footer>
+
+<!-- Algunas entradas antiguas usan componentes de Bootstrap 4 (desplegables, pestañas) -->
+<script crossorigin='anonymous' integrity='sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo' src='https://code.jquery.com/jquery-3.3.1.slim.min.js'/>
+<script crossorigin='anonymous' integrity='sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49' src='https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js'/>
+<script crossorigin='anonymous' integrity='sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy' src='https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js'/>
+<script type='text/javascript'>
+//<![CDATA[
+(function () {
+  /* Miniaturas de Blogger a 800 px de ancho para que se vean nítidas en las tarjetas */
+  var imgs = document.querySelectorAll('.tpd-marco img');
+  for (var i = 0; i < imgs.length; i++) {
+    var s = imgs[i].getAttribute('src') || '';
+    if (/blogger\.googleusercontent\.com|bp\.blogspot\.com/.test(s)) {
+      imgs[i].src = s.replace(/\/s\d+(-[a-z0-9-]+)?\//, '/w800/').replace(/=s\d+(-[a-z0-9-]+)?$/, '=w800');
+    }
+  }
+  /* Publicaciones puente: la tarjeta lleva directo al artículo de trucospadesarrollo.com.
+     Sin JavaScript sigue llevando a la entrada de Blogger, que también tiene el enlace. */
+  var puentes = document.querySelectorAll('.tpd-puente-datos');
+  for (var k = 0; k < puentes.length; k++) {
+    var destino = puentes[k].querySelector('a.tpd-destino');
+    var tarjeta = puentes[k].closest('.tpd-tarjeta');
+    if (!destino || !tarjeta) continue;
+    var url = destino.getAttribute('href');
+    var enlaces = tarjeta.querySelectorAll('.tpd-enlace, .tpd-marco');
+    for (var n = 0; n < enlaces.length; n++) enlaces[n].setAttribute('href', url);
+    tarjeta.classList.add('tpd-tarjeta--puente');
+    var leer = tarjeta.querySelector('.tpd-leer');
+    if (leer) leer.textContent = 'Leer en trucospadesarrollo.com ↗';
+    puentes[k].parentNode.removeChild(puentes[k]);
+  }
+  /* Foco de luz que sigue al puntero en las tarjetas (respeta prefers-reduced-motion) */
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('pointermove', function (e) {
+    var t = e.target.closest && e.target.closest('.tpd-tarjeta');
+    if (!t) return;
+    var r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  document.addEventListener('pointerout', function (e) {
+    var t = e.target.closest && e.target.closest('.tpd-tarjeta');
+    if (t && !t.contains(e.relatedTarget)) { t.style.removeProperty('--mx'); t.style.removeProperty('--my'); }
+  });
+})();
+
+/* Frases (como app-phrases del blog Angular): orden aleatorio, cambio automático según su longitud,
+   controles anterior / pausa / siguiente y aparición palabra a palabra como tinta. */
+(function () {
+  var seccion = document.querySelector('.tpd-frases');
+  if (!seccion) return;
+  var FRASES = [["Las mentes ocupadas, las almas limpias y los corazones satisfechos, no se meten jamás en las vida de nadie.","Pedro Bergman"],["La persona que pregunta es tonta por un minuto. La persona que se queda con la duda permanece tonta por siempre","Albert Einstein"],["Lo mismo que el hierro se oxida por falta de uso y el agua estancada se vuelve putrefacta, también la inactividad destruye el intelecto.","Leonardo Da Vinci"],["Quien quiere hacer algo, encuentra los medios, quien no quiere, encuentra miles de escusas.","Proverbio Árabe"],["La lógica te llevará de la A-Z, pero la imaginación te llevará a todas partes.","Albert Einstein"],["Esperar que la vida te trate bien porque eres buena persona, es como esperar que un tigre no te ataque porque eres vegetariano.","Bruce Lee"],["Cuida tus pensamientos, porque se convertirán en tus palabras. Cuida tus palabras, porque se convertirán en tus actos. Cuida tus actos, porque se convertirán en tus hábitos. cuida tus hábitos, porque se convertirán en tu destino.","Mahatma Gandhi"],["Somos arquitectos de nuestro propio destino.","Albert Einstein"],["Intenta no volverte un hombre de éxito, sino un hombre de valor.","Albert Einstein"],["Entre las dificultades se esconde la oportunidad.","Albert Einstein"],["No necesito saberlo todo, tan sólo necesito saber donde encontrar aquello que me hace falta, cuando lo necesite.","Albert Einstein"],["La mente que se abre a una nueva idea jamás vuelve a su tamaño original.","Albert Einstein"],["Siento una enorme gratitud por todos los que me dijeron no, gracias a ellos lo hice yo mismo.","Albert Einstein"],["Vivimos en un mundo en el que la verdad es opacada por una realidad que no existe.","Albert Einstein"],["El inteligente no es aquel que lo sabe todo, sino aquel que sabe utilizar lo poco que sabe.","Sebastian Cohen Saavedra"],["Si no eres agradecido con lo que tienes, ¿que te hace pensar que serás feliz si tuvieras más?","Anónimo"],["Gastamos dinero que no tenemos, en cosas que no necesitamos, para impresionar a gente a la que no le importamos.","Will Smith"],["Que tu único vicío sea seguir aprendiendo.","Anónimo"],["Tienes que aprender la reglas del juego y despues jugar mejor que nadie.","Albert Einstein"],["El diablo susurró en mi oído, -No eres lo suficientemente fuerte para resistir la tormenta. Hoy le susurré al diablo en el oído, -Yo soy la tormenta.","Anónimo"],["Todo lo que quieres en la vida está fuera de tu zona de confort.","Robert Allen"],["Dios no creo el mal. El mal es el resultado de ausencia de Dios en el corazón de los hombres.","Albert Einstein"],["El más grande obstáculo que le impide a la gente alcanzar el éxito, es tener en su mente una fábrica de excusas.","Mauricio Duarte"],["La fuerza no viene de la capacidad corporal, sino de la voluntad del alma.","Gandhi"],["Recuerda que solo porque tocaste fondo no significa que tengas que quedarte allí","Robert Downey Jr."],["Si quieres ser rico, mira lo que todo el mundo hace y haz todo lo contrario.","R. Kiyosaki"],["No importa lo despacio que vayas, siempre y cuando no te detengas.","Confucio"],["Los hombres pierden la salud para hacer dinero, y luego pierden dinero para recuperar la salud, y por pensar ansiosamente en el futuro, olvidan el presente. Viven como si nunca fueran a morir y mueren como si nunca hubieran vivido.","Dalai Lama"],["Aquel que niega sus impulsos, esta negando todo aquello que nos hace humanos.","Mouse - Matrix"],["Vivir en el mundo sin percatarse del significado del mismo es como deambular por una gran biblioteca sin tocar sus libros.","Dan Brown"],["La verdadera inteligencia actúa silenciosamente. Es en la quietud donde encontramos la creatividad y la solución a los problemas.","Eckhart Tolle"],["Siendo fiel a ti mismo no podrás ser falso con los demás.","William Shakespeare"]];
+  var SEGUNDOS_BASE = 5, SEGUNDOS_POR_PALABRA = 0.35;
+  var pergamino = seccion.querySelector('.tpd-pergamino');
+  var cita = seccion.querySelector('.tpd-cita');
+  var autor = seccion.querySelector('.tpd-autor');
+  var controles = seccion.querySelector('.tpd-controles');
+  var botonPausa = seccion.querySelector('[data-frase=pausa]');
+  var actual = seccion.querySelector('.tpd-frases-actual');
+  var total = seccion.querySelector('.tpd-frases-total');
+  var contador = seccion.querySelector('.tpd-frases-contador');
+  var reducido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var animable = !reducido && typeof pergamino.animate === 'function';
+  var frases = FRASES.slice();
+  for (var i = frases.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = frases[i]; frases[i] = frases[j]; frases[j] = t; }
+  var indice = 0, pausado = reducido, visible = false, temporizador = null, ocupado = false, revelacion = 0;
+
+  function dos(n) { return (n < 10 ? '0' : '') + n; }
+  function palabras() { return frases[indice][0].split(' ').filter(Boolean); }
+  function pintar() {
+    cita.textContent = '';
+    palabras().forEach(function (p) {
+      var s = document.createElement('span'); s.className = 'tpd-tinta'; s.textContent = p;
+      cita.appendChild(s); cita.appendChild(document.createTextNode(' '));
+    });
+    cita.classList.toggle('tpd-cita--larga', frases[indice][0].length > 160);
+    autor.textContent = frases[indice][1];
+    actual.textContent = dos(indice + 1);
+    total.textContent = '/ ' + dos(frases.length);
+    contador.setAttribute('aria-label', 'Frase ' + (indice + 1) + ' de ' + frases.length);
+  }
+  /* Devuelve el elemento al CSS: cancela animaciones (incluida la salida) y quita estilos en línea */
+  function limpiar(el) {
+    if (el.getAnimations) el.getAnimations().forEach(function (a) { a.cancel(); });
+    el.style.opacity = ''; el.style.filter = ''; el.style.transform = ''; el.style.clipPath = '';
+  }
+  function revelar() {
+    var tintas = [].slice.call(cita.querySelectorAll('.tpd-tinta'));
+    var retrasoAutor = tintas.length * 60 + 300;
+    var esta = ++revelacion;
+    limpiar(autor);
+    tintas.forEach(function (el, k) {
+      el.animate(
+        [{ opacity: 0, filter: 'blur(6px)', transform: 'translateY(6px)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }],
+        { duration: 600, delay: k * 60, easing: 'ease-out', fill: 'both' }
+      );
+    });
+    autor.animate(
+      [{ opacity: 1, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)' }],
+      { duration: 1100, delay: retrasoAutor, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'both' }
+    );
+    /* Al acabar, todo vuelve al CSS. Con temporizador: si el navegador detiene las animaciones, el texto no queda oculto */
+    setTimeout(function () { tintas.forEach(limpiar); if (esta === revelacion) limpiar(autor); }, retrasoAutor + 1150);
+  }
+  function programar() {
+    clearTimeout(temporizador);
+    if (pausado || !visible || frases.length < 2) return;
+    temporizador = setTimeout(function () { mostrar(indice + 1); }, (SEGUNDOS_BASE + palabras().length * SEGUNDOS_POR_PALABRA) * 1000);
+  }
+  function mostrar(destino) {
+    if (ocupado) return;
+    clearTimeout(temporizador);
+    var cambiar = function () {
+      indice = (destino + frases.length) % frases.length;
+      pintar();
+      if (animable) revelar();
+      ocupado = false;
+      programar();
+    };
+    if (!animable) { cambiar(); return; }
+    ocupado = true;
+    var salida = [].slice.call(cita.querySelectorAll('.tpd-tinta')).concat([autor]);
+    salida.forEach(function (el) {
+      el.animate([{ opacity: getComputedStyle(el).opacity, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(4px)' }], { duration: 350, fill: 'forwards' });
+    });
+    /* Un temporizador y no onfinish: en pestañas en segundo plano las animaciones pueden quedar detenidas */
+    setTimeout(cambiar, 360);
+  }
+
+  pintar();
+  controles.hidden = false;
+  botonPausa.setAttribute('aria-pressed', String(pausado));
+  botonPausa.setAttribute('aria-label', pausado ? 'Reanudar frases' : 'Pausar frases');
+  pergamino.setAttribute('aria-live', pausado ? 'polite' : 'off');
+  seccion.querySelector('[data-frase=anterior]').addEventListener('click', function () { mostrar(indice - 1); });
+  seccion.querySelector('[data-frase=siguiente]').addEventListener('click', function () { mostrar(indice + 1); });
+  botonPausa.addEventListener('click', function () {
+    pausado = !pausado;
+    botonPausa.setAttribute('aria-pressed', String(pausado));
+    botonPausa.setAttribute('aria-label', pausado ? 'Reanudar frases' : 'Pausar frases');
+    /* Solo se anuncia el cambio cuando lo controla la persona, como en un carrusel accesible */
+    pergamino.setAttribute('aria-live', pausado ? 'polite' : 'off');
+    programar();
+  });
+
+  var primeraVez = animable;
+  if (primeraVez) { cita.querySelectorAll('.tpd-tinta').forEach(function (e) { e.style.opacity = '0'; }); autor.style.opacity = '0'; }
+  if (!('IntersectionObserver' in window)) { visible = true; if (primeraVez) revelar(); programar(); return; }
+  new IntersectionObserver(function (entradas) {
+    visible = entradas[0].isIntersecting;
+    if (visible) { if (primeraVez) revelar(); primeraVez = false; programar(); }
+    else clearTimeout(temporizador);
+  }, { threshold: 0.4 }).observe(pergamino);
+})();
+
+/* Compartir: enlaces codificados con el título y la URL. En una publicación puente se comparte
+   directamente el artículo de trucospadesarrollo.com (sin los utm de Blogger). */
+(function () {
+  var caja = document.querySelector('.tpd-entrada .tpd-compartir');
+  if (!caja) return;
+  var canonica = document.querySelector('link[rel=canonical]');
+  var url = canonica ? canonica.href : location.href.split('#')[0];
+  var destino = document.querySelector('.tpd-entrada .tpd-texto a.tpd-destino[href]');
+  if (destino) url = destino.href.split('?')[0];
+  var h1 = document.querySelector('.tpd-titulo-entrada');
+  var titulo = (h1 ? h1.textContent : document.title).replace(/\s+/g, ' ').trim();
+  var u = encodeURIComponent(url), t = encodeURIComponent(titulo);
+  var enlaces = {
+    x: 'https://x.com/intent/post?text=' + t + '&url=' + u,
+    facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u,
+    correo: 'mailto:?subject=' + t + '&body=' + encodeURIComponent(titulo + '\n\n' + url)
+  };
+  Object.keys(enlaces).forEach(function (red) {
+    var a = caja.querySelector('[data-red=' + red + ']');
+    if (a) a.href = enlaces[red];
+  });
+  /* X y Facebook en una ventana pequeña, como los botones oficiales */
+  caja.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-red=x], [data-red=facebook]');
+    if (!a) return;
+    var v = window.open(a.href, 'tpd-compartir', 'width=600,height=560,noopener');
+    if (v) e.preventDefault();
+  });
+  var copiar = caja.querySelector('[data-red=copiar]');
+  if (copiar && navigator.clipboard) {
+    copiar.hidden = false;
+    var texto = copiar.querySelector('span');
+    copiar.addEventListener('click', function () {
+      navigator.clipboard.writeText(url).then(function () {
+        texto.textContent = '¡Copiado!';
+        copiar.classList.add('tpd-copiado');
+        setTimeout(function () { texto.textContent = 'Copiar enlace'; copiar.classList.remove('tpd-copiado'); }, 2000);
+      });
+    });
+  }
+})();
+//]]>
+</script>
+</body>
+</html>
